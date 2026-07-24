@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📵MR SUNG BOMBER— WHATSAPP BOMBER BY SUNG</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #124f00;
+    --bg-mid: #4b0300;
+    --neon-blue: #ff3400cc;
+    --neon-cyan: #ff4900;
+    --neon-red: #7aff00;
+    --glass-bg: rgba(0, 20, 60, 0.45);
+    --glass-border: rgba(0, 170, 255, 0.18);
+    --terminal-green: #ffdc00;
+    --terminal-dim: #77000f;
+    --text-main: #cfd9f8;
+    --text-dim: #8a3a3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: radial-gradient(ellipse at 20% 10%, #0a1535 0%, #dbdbdb 50%, #200509 100%);
+    min-height: 100vh;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Grid overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,170,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,170,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Scan line effect */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.06) 2px,
+      rgba(0,0,0,0.06) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 40px 0 30px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0,255,247,0.3);
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+    animation: pulse-border 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { border-color: rgba(0,255,247,0.3); box-shadow: 0 0 8px rgba(0,255,247,0.1); }
+    50% { border-color: rgba(0,255,247,0.7); box-shadow: 0 0 16px rgba(0,255,247,0.3); }
+  }
+
+  .title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 900;
+    letter-spacing: 6px;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(0,200,255,0.5));
+    animation: title-glow 4s ease-in-out infinite;
+  }
+
+  @keyframes title-glow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(0,200,255,0.4)); }
+    50% { filter: drop-shadow(0 0 40px rgba(0,200,255,0.8)) drop-shadow(0 0 80px rgba(0,150,255,0.3)); }
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .header-line {
+    margin: 24px auto 0;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-cyan), var(--neon-blue), transparent);
+    box-shadow: 0 0 12px var(--neon-blue);
+  }
+
+  /* ── STATUS BAR ── */
+  .status-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+  }
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  .status-dot.red { background: var(--neon-red); animation-delay: 0.5s; }
+  .status-dot.yellow { background: #ffcc00; animation-delay: 1s; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  /* ── GLASS PANEL ── */
+  .glass-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 28px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+    opacity: 0.6;
+  }
+
+  .panel-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--neon-cyan);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--glass-border), transparent);
+  }
+
+  /* ── INPUTS ── */
+  .field-group { margin-bottom: 22px; }
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon-blue);
+    margin-bottom: 8px;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .field-input {
+    width: 100%;
+    background: rgba(0,10,30,0.8);
+    border: 1px solid rgba(0,170,255,0.25);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--neon-cyan);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+    caret-color: var(--neon-cyan);
+  }
+  .field-input::placeholder { color: rgba(0,170,255,0.3); }
+  .field-input:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0,170,255,0.2), inset 0 0 10px rgba(0,170,255,0.05);
+  }
+
+  /* Slider + number row */
+  .slider-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .slider-wrap { flex: 1; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--neon-blue) 0%, var(--neon-cyan) 100%);
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--neon-cyan);
+    border: 2px solid var(--bg-deep);
+    box-shadow: 0 0 12px var(--neon-cyan);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px rgba(0,255,247,0.4);
+  }
+  .number-input {
+    width: 90px;
+    text-align: center;
+    padding: 10px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .btn-execute {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px 24px;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #0055cc, #0099ff, #00ccff);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,153,255,0.5), 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+    outline: none;
+  }
+  .btn-execute::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.15));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-execute:hover { box-shadow: 0 0 40px rgba(0,200,255,0.7), 0 6px 30px rgba(0,0,0,0.5); transform: translateY(-2px); }
+  .btn-execute:hover::before { opacity: 1; }
+  .btn-execute:active { transform: translateY(0) scale(0.97); box-shadow: 0 0 60px rgba(0,200,255,0.9); }
+  .btn-execute.running { background: linear-gradient(135deg, #003388, #005599, #0077aa); animation: pulse-btn 0.8s ease-in-out infinite; }
+  @keyframes pulse-btn { 0%,100%{box-shadow:0 0 20px rgba(0,153,255,0.5)} 50%{box-shadow:0 0 60px rgba(0,200,255,0.9)} }
+
+  .btn-reset {
+    padding: 16px 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    background: rgba(0,20,60,0.6);
+    border: 1px solid rgba(0,100,180,0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .btn-reset:hover { color: var(--neon-blue); border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0,170,255,0.2); }
+  .btn-reset:active { transform: scale(0.96); }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    margin-top: 18px;
+    display: none;
+  }
+  .progress-wrap.active { display: block; }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--neon-cyan);
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 6px;
+    background: rgba(0,20,60,0.8);
+    border-radius: 3px;
+    border: 1px solid rgba(0,170,255,0.15);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+    box-shadow: 0 0 12px var(--neon-cyan);
+    transition: width 0.3s linear;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 20px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6));
+    animation: shimmer 0.8s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%{opacity:0} 50%{opacity:1} 100%{opacity:0} }
+
+  /* ── TERMINAL ── */
+  .terminal-wrap {
+    position: relative;
+  }
+  .terminal-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: rgba(0,5,20,0.9);
+    border: 1px solid var(--glass-border);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+  .terminal-title {
+    margin-left: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+  }
+  .terminal {
+    background: rgba(0,3,12,0.95);
+    border: 1px solid var(--glass-border);
+    border-radius: 0 0 10px 10px;
+    padding: 20px;
+    height: 340px;
+    overflow-y: auto;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--terminal-green);
+    backdrop-filter: blur(10px);
+    scroll-behavior: smooth;
+  }
+  .terminal::-webkit-scrollbar { width: 4px; }
+  .terminal::-webkit-scrollbar-track { background: transparent; }
+  .terminal::-webkit-scrollbar-thumb { background: rgba(0,170,255,0.3); border-radius: 2px; }
+
+  .log-line { opacity: 0; transform: translateX(-8px); animation: log-appear 0.3s forwards; }
+  @keyframes log-appear { to { opacity: 1; transform: translateX(0); } }
+
+  .log-ok { color: var(--terminal-green); }
+  .log-info { color: var(--neon-cyan); }
+  .log-warn { color: #ffcc00; }
+  .log-err { color: var(--neon-red); }
+  .log-dim { color: var(--terminal-dim); }
+  .log-sys { color: #7788ff; }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--terminal-green);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  /* ── LINKS SECTION ── */
+  .links-section {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .link-btn {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .link-btn-wa {
+    background: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37,211,102,0.35);
+    color: #25d366;
+  }
+  .link-btn-wa:hover {
+    background: rgba(37,211,102,0.2);
+    box-shadow: 0 0 25px rgba(37,211,102,0.3);
+    transform: translateY(-2px);
+  }
+  .link-btn-tg {
+    background: rgba(0,136,204,0.1);
+    border: 1px solid rgba(0,136,204,0.35);
+    color: #29a9e0;
+  }
+  .link-btn-tg:hover {
+    background: rgba(0,136,204,0.2);
+    box-shadow: 0 0 25px rgba(0,136,204,0.3);
+    transform: translateY(-2px);
+  }
+  .link-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 20px 0 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    position: relative;
+  }
+  .footer span {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+  }
+  .footer::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,170,255,0.2), transparent);
+    margin-bottom: 16px;
+  }
+
+  /* ── CORNER DECORATIONS ── */
+  .corner-tl, .corner-br {
+    position: absolute;
+    width: 20px; height: 20px;
+    pointer-events: none;
+  }
+  .corner-tl { top: 8px; left: 8px; border-top: 2px solid var(--neon-cyan); border-left: 2px solid var(--neon-cyan); }
+  .corner-br { bottom: 8px; right: 8px; border-bottom: 2px solid var(--neon-cyan); border-right: 2px solid var(--neon-cyan); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .glass-panel { padding: 18px 16px; }
+    .btn-row { flex-direction: column; }
+    .btn-execute, .btn-reset { width: 100%; }
+    .slider-row { flex-direction: column; align-items: stretch; }
+    .number-input { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-badge">// SECURE SIMULATION ENVIRONMENT //</div>
+    <h1 class="title">MR SUNG BOMBER 📵</h1>
+    <p class="subtitle">This is not a game mec</p>
+    <div class="header-line"></div>
+  </header>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <div class="status-item"><div class="status-dot"></div> DANGER ONLINE</div>
+    <div class="status-item"><div class="status-dot red"></div> FIREWALL ACTIVE</div>
+    <div class="status-item"><div class="status-dot yellow"></div> SIMULATION READY</div>
+    <div class="status-item" style="margin-left:auto; color:var(--neon-cyan)" id="clock"></div>
+  </div>
+
+  <!-- MAIN CONTROL PANEL -->
+  <div class="glass-panel" style="position:relative;">
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+    <div class="panel-label"> SAFE THIS INTRFACE IS A DANGER</div>
+
+    <div class="field-group">
+      <label class="field-label">PHONE NUMBER 📵</label>
+      <input class="field-input" id="targetInput" type="text" placeholder="Test ID (EG 509 XXX)" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">BOMBER ATTCK NUMBER SUNG CAN HELP YU (100 – 1000)</label>
+      <div class="slider-row">
+        <div class="slider-wrap">
+          <input type="range" id="levelSlider" min="100" max="1000" step="10" value="300">
+        </div>
+        <input class="field-input number-input" id="levelNumber" type="number" min="100" max="1000" value="300">
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-header">
+        <span id="progressLabel">ATTACK IS GOING BY SUNG 📵</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:22px;">
+      <button class="btn-execute" id="executeBtn" onclick="runSimulation()">🍷 GO MR SUNG VIRUS 🦠</button>
+      <button class="btn-reset" onclick="resetTerminal()">↺ Reset Terminal</button>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="terminal-wrap glass-panel" style="padding:0; background:transparent; border:none;">
+    <div class="terminal-titlebar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="terminal-title">MR SUNG ATTACK 👹💥</span>
+    </div>
+    <div class="terminal" id="terminal">
+      <div class="log-line log-dim">// BOOMBAR Security Simulation Terminal v3.7.2</div>
+      <div class="log-line log-dim">// All activity is simulated. Real traffic is generated.</div>
+      <div class="log-line log-dim">──────────────────────────────────────────────</div>
+      <div class="log-line log-sys">root@boombar:~$ <span style="color:var(--terminal-green)">_</span><span class="cursor-blink"></span></div>
+    </div>
+  </div>
+
+  <!-- LINK BUTTONS -->
+  <div class="links-section">
+    <a class="link-btn link-btn-wa" href="https://whatsapp.com/channel/0029Vb8OysvKGGGR5WVR6C28" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Channel
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    ©Powered by <span>MR SUNG DEV</span> &nbsp;·&nbsp; v3.7.2 &nbsp;·&nbsp; All simulations are local &amp; harmless
+  </div>
+
+</div>
+
+<script>
+// ── CLOCK ──
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toISOString().replace('T',' ').slice(0,19) + ' UTC';
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// ── SLIDER <-> NUMBER SYNC ──
+const slider = document.getElementById('levelSlider');
+const numInput = document.getElementById('levelNumber');
+slider.addEventListener('input', () => { numInput.value = slider.value; });
+numInput.addEventListener('input', () => {
+  let v = parseInt(numInput.value) || 300;
+  v = Math.min(1000, Math.max(100, v));
+  slider.value = v; numInput.value = v;
+});
+
+// ── TERMINAL UTILS ──
+const terminal = document.getElementById('terminal');
+let running = false;
+
+function appendLog(text, cls = 'log-ok', delay = 0) {
+  return new Promise(res => setTimeout(() => {
+    const line = document.createElement('div');
+    line.className = `log-line ${cls}`;
+    line.innerHTML = text;
+    terminal.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+    res();
+  }, delay));
+}
+
+function clearTerminal() {
+  terminal.innerHTML = '';
+  appendLog('// Terminal cleared.', 'log-dim');
+  appendLog('root@boombar:~$ <span class="cursor-blink"></span>', 'log-sys');
+}
+
+function resetTerminal() {
+  if (running) return;
+  clearTerminal();
+  document.getElementById('progressWrap').classList.remove('active');
+}
+
+// ── PROGRESS BAR ──
+function setProgress(pct, label) {
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = Math.round(pct) + '%';
+  if (label) document.getElementById('progressLabel').textContent = label;
+}
+
+// ── SIMULATION LOGS ──
+function randHex(n) {
+  return [...Array(n)].map(() => Math.floor(Math.random()*16).toString(16)).join('');
+}
+function randIp() {
+  return `${(Math.random()*254|0)+1}.${Math.random()*254|0}.${Math.random()*254|0}.${Math.random()*254|0}`;
+}
+function randPort() { return (Math.random()*64511+1024|0); }
+function randMs()   { return (Math.random()*300+10).toFixed(2); }
+function randSize() { return (Math.random()*4096+64|0); }
+
+async function runSimulation() {
+  if (running) return;
+  const target = document.getElementById('targetInput').value.trim() || 'UNKNOWN_TARGET';
+  const level  = parseInt(slider.value);
+  const btn    = document.getElementById('executeBtn');
+  running = true;
+  btn.classList.add('running');
+  btn.textContent = '⏳ EXECUTING...';
+
+  const pw = document.getElementById('progressWrap');
+  pw.classList.add('active');
+  setProgress(0, 'INITIALIZING...');
+
+  terminal.innerHTML = '';
+  const ts = () => `[${new Date().toISOString().slice(11,23)}]`;
+
+  // Phase 1 – Init
+  await appendLog(`${ts()} <span class="log-sys">root@boombar:~$</span> boombar --target "${target}" --level ${level}`, 'log-sys');
+  await appendLog(`${ts()} <span class="log-info">◈ BOOMBAR Engine v3.7.2 initializing...</span>`, 'log-info', 200);
+  await appendLog(`${ts()} Loading kernel modules... [OK]`, 'log-ok', 300);
+  await appendLog(`${ts()} Binding raw socket interface... [OK]`, 'log-ok', 400);
+  setProgress(5, 'LOADING MODULES...');
+
+  await appendLog(`${ts()} <span class="log-warn">⚠ Target lock: <b>${target}</b></span>`, 'log-warn', 500);
+  await appendLog(`${ts()} Resolving target identifier... ${randHex(16).toUpperCase()}`, 'log-dim', 700);
+  await appendLog(`${ts()} Session token: 0x${randHex(32).toUpperCase()}`, 'log-dim', 850);
+  setProgress(12, 'RESOLVING TARGET...');
+
+  // Phase 2 – Scan
+  await appendLog(`${ts()} <span class="log-info">▶ Starting environment scan...</span>`, 'log-info', 1000);
+  const ports = [22,80,443,3306,6379,8080,8443,27017];
+  for (let i = 0; i < ports.length; i++) {
+    const state = Math.random() > 0.35 ? '<span class="log-ok">OPEN</span>' : '<span class="log-err">CLOSED</span>';
+    await appendLog(`${ts()} PORT ${String(ports[i]).padEnd(5)} → ${state} (${randMs()}ms)`, 'log-dim', 1100 + i*130);
+    setProgress(12 + i*3, 'PORT SCANNING...');
+  }
+
+  await appendLog(`${ts()} Network topology mapped. Gateway: ${randIp()}`, 'log-dim', 2300);
+  await appendLog(`${ts()} MTU: 1500 | Hop count: ${3+Math.random()*8|0} | RTT: ${randMs()}ms`, 'log-dim', 2500);
+  setProgress(40, 'MAPPING TOPOLOGY...');
+
+  // Phase 3 – Explosions d'installation
+  await appendLog(`${ts()} <span class="log-info">◈ Lancement des explosions d'installation — niveau ${level}...</span>`, 'log-info', 2700);
+  const batches = 6;
+  const batchSize = Math.ceil(level / batches);
+  const totalDuration = (level * 0.012).toFixed(1); // durée simulée en secondes
+
+  for (let b = 0; b < batches; b++) {
+    const exploded = Math.min((b + 1) * batchSize, level);
+    const remaining = level - exploded;
+    const timeLeft = ((remaining / level) * totalDuration).toFixed(1);
+    const src = randIp(); const dst = randIp();
+    const proto = ['TCP','UDP','ICMP','HTTP/2','TLS1.3'][Math.floor(Math.random()*5)];
+
+    // Ligne explosion principale
+    await appendLog(
+      `${ts()} 👹💥 <span style="color:#ff6622;font-weight:bold">explosion d'installation</span> — ${proto} ${src}:${randPort()} → ${dst}:${randPort()} | seq:0x${randHex(8)}`,
+      'log-warn',
+      2900 + b * 380
+    );
+    // Ligne compteur + durée restante
+    await appendLog(
+      `${ts()} &nbsp;&nbsp;&nbsp;↳ <span class="log-ok">${exploded}/${level} explosions</span> effectuées · durée restante : <span class="log-info">${timeLeft}s</span>`,
+      'log-dim',
+      2900 + b * 380 + 160
+    );
+    setProgress(40 + b * 8, `EXPLOSIONS... [${exploded}/${level}]`);
+  }
+
+  await appendLog(`${ts()} 👹💥 <span style="color:#00ff88;font-weight:bold">Toutes les explosions d'installation terminées !</span> — ${level}/${level}`, 'log-ok', 5100);
+  await appendLog(`${ts()} Buffer flush: ${level} paquets traités, 0 perdus`, 'log-ok', 5300);
+  setProgress(85, 'FLUSHING BUFFERS...');
+
+  // Phase 4 – Analysis
+  await appendLog(`${ts()} <span class="log-info">▶ Running payload integrity check...</span>`, 'log-info', 5400);
+  await appendLog(`${ts()} CRC-32: 0x${randHex(8).toUpperCase()} — VALID`, 'log-ok', 5700);
+  await appendLog(`${ts()} SHA-256: ${randHex(64).toUpperCase()}`, 'log-dim', 5900);
+  await appendLog(`${ts()} Entropy analysis: ${(Math.random()*1.5+6.5).toFixed(4)} bits/byte`, 'log-dim', 6100);
+  setProgress(93, 'INTEGRITY CHECK...');
+
+  await appendLog(`${ts()} <span class="log-warn">⚡ Simulation throughput: ${(Math.random()*800+200).toFixed(1)} Mbps</span>`, 'log-warn', 6400);
+  await appendLog(`${ts()} CPU utilization peak: ${(Math.random()*40+50).toFixed(1)}%`, 'log-dim', 6600);
+  await appendLog(`${ts()} Memory consumed: ${(Math.random()*300+100).toFixed(0)} MB`, 'log-dim', 6800);
+  setProgress(97, 'FINALIZING...');
+
+  // Phase 5 – Complete
+  await appendLog(`${ts()} ────────────────────────────────────────────`, 'log-dim', 7100);
+  await appendLog(`${ts()} <span style="color:#00ff88;font-weight:bold">✓ SIMULATION COMPLETE — TARGET: ${target} | LEVEL: ${level}</span>`, 'log-ok', 7200);
+  await appendLog(`${ts()} Total time: ${(Math.random()*2+5).toFixed(3)}s | Status: <span class="log-ok">SUCCESS</span>`, 'log-ok', 7400);
+  await appendLog(`${ts()} Teardown complete. All sockets released.`, 'log-dim', 7600);
+  await appendLog(`${ts()} <span class="log-sys">root@boombar:~$</span> <span class="cursor-blink"></span>`, 'log-sys', 7800);
+  setProgress(100, 'COMPLETED ✓');
+
+  btn.textContent = '✓ COMPLETED';
+  setTimeout(() => {
+    btn.classList.remove('running');
+    btn.textContent = '🍷 GO MR SUNG VIRUS 🦠';
+    running = false;
+  }, 2500);
+}
+</script>
+</body>
+</html>
